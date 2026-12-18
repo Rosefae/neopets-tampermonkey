@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Daily Quest Links
 // @namespace    http://tampermonkey.net/
-// @version      2026-08-30
+// @version      2026-12-18
 // @description  QoL upgrade to add links to certain daily quest items
 // @author       rose@byanyothername.me
 // @match        https://www.neopets.com/questlog/
@@ -24,7 +24,11 @@
         "Games Room": "https://www.neopets.com/games/",
         "Customisation Spotlight": "https://www.neopets.com/spotlights/custompet/?tab=vote",
         "Grumpy Old King": "https://www.neopets.com/medieval/grumpyking.phtml",
-        "Wise Old King": "https://www.neopets.com/medieval/wiseking.phtml"
+        "Wise Old King": "https://www.neopets.com/medieval/wiseking.phtml",
+        "scratchcard": "https://www.neopets.com/winter/kiosk.phtml",
+        "Money Tree": "https://www.neopets.com/donations.phtml",
+        "Secondhand Shoppe": "https://www.neopets.com/thriftshoppe/index.phtml",
+        "Rubbish Dump": "https://www.neopets.com/medieval/rubbishdump.phtml"
     }
 
     await sleep(3000);
@@ -40,9 +44,10 @@
 
         for (const [key, value] of Object.entries(links)) {
             if (!text.includes(key)) continue;
-            el.innerHTML = text.replace(key, `<a href="${value}">${key}</a>`);
-            break;
+            text = text.replace(key, `<a href="${value}">${key}</a>`);
         }
+
+        el.innerHTML = text;
     }
 
     async function sleep(ms) {
